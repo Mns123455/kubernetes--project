@@ -1,11 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+<<<<<<< HEAD
   name: flask-deployment
+=======
+  name: nginx-deployment
+>>>>>>> b240d56ae1c6b11afff688181917b568db98e458
 spec:
   replicas: 1
   selector:
     matchLabels:
+<<<<<<< HEAD
       app: flask-app
   template:
     metadata:
@@ -17,3 +22,23 @@ spec:
         image: flask-k8s-app:latest
         ports:
         - containerPort: 5000
+=======
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+>>>>>>> b240d56ae1c6b11afff688181917b568db98e458
